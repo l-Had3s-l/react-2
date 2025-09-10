@@ -1,37 +1,40 @@
-import React, { Component } from 'react';
-import Header from './components/header';
-import Song from './components/song';
-import './App.css';
+import React, { useState, useEffect } from 'react';
+import Header from './components/header/header';
+import SearchResults from './components/searchresults/searchresults';
+import Library from './components/library/library';
 
-class App extends Component {
-  componentDidMount() {
-    console.log('✅ La aplicación se ha cargado correctamente.');
-  }
+const App = () => {
+  const [searchResults] = useState([
+    { title: 'Caminos de Fuego', artist: 'Luz Interna', duration: '3:45' },
+    { title: 'Ecos del Silencio', artist: 'Aurora Boreal', duration: '4:12' },
+    { title: 'Ritmo Lunar', artist: 'Sonido Cósmico', duration: '2:58' }
+  ]);
 
-  render() {
-    const songs = [
-      { title: 'Caminos de Fuego', artist: 'Luz Interna', duration: '3:45' },
-      { title: 'Ecos del Silencio', artist: 'Aurora Boreal', duration: '4:12' },
-      { title: 'Ritmo Lunar', artist: 'Sonido Cósmico', duration: '2:58' }
-    ];
+  const [library, setLibrary] = useState([]);
 
-    return (
-      <div className="app-container">
-        <Header />
-        <div className="song-list">
-          {songs.map((song, index) => (
-            <Song
-              key={index}
-              title={song.title}
-              artist={song.artist}
-              duration={song.duration}
-            />
-          ))}
-        </div>
-      </div>
-    );
-  }
-}
+  const handleAddToLibrary = (song) => {
+    if (!library.some(s => s.title === song.title && s.artist === song.artist)) {
+      setLibrary(prev => [...prev, song]);
+    }
+  };
+
+  const handleRemoveFromLibrary = (songToRemove) => {
+    setLibrary(prev => prev.filter(
+      song => !(song.title === songToRemove.title && song.artist === songToRemove.artist)
+    ));
+  };
+
+  useEffect(() => {
+    console.log('📢 Biblioteca actualizada:', library);
+  }, [library]);
+
+  return (
+    <div className="app-container">
+      <Header />
+      <SearchResults songs={searchResults} onAdd={handleAddToLibrary} />
+      <Library songs={library} onRemove={handleRemoveFromLibrary} />
+    </div>
+  );
+};
 
 export default App;
-
