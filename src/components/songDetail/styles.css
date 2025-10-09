@@ -1,0 +1,12 @@
+.song-detail {
+  margin-top: 20px;
+}
+.song-detail img {
+  max-width: 320px;
+  border-radius: 8px;
+  margin: 12px 0;
+}
+.song-detail .desc {
+  margin-top: 16px;
+}
+
